@@ -1,0 +1,268 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.mood-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease;
+    max-width: 500px;
+    width: 90%;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #333;
+    font-weight: 300;
+    transition: all 0.5s ease;
+}
+
+.emoji-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.emoji-btn {
+    background: none;
+    border: none;
+    font-size: 4rem;
+    cursor: pointer;
+    padding: 1rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    transform: scale(1);
+}
+
+.emoji-btn:hover {
+    transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.emoji-btn:active {
+    transform: scale(0.95);
+}
+
+.mood-display {
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.mood-display.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.selected-emoji {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.mood-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Background effects */
+.background-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Rain effect for sad mood */
+.rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.rain {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, #4A90E2);
+    animation: rain 1s linear infinite;
+}
+
+@keyframes rain {
+    0% {
+        transform: translateY(-100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Flame effect for angry mood */
+.flame-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.flame {
+    position: absolute;
+    width: 4px;
+    height: 30px;
+    background: linear-gradient(to top, #FF4500, #FFD700, #FF6347);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flame 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flame {
+    0% {
+        transform: scaleY(1) rotate(-2deg);
+    }
+    100% {
+        transform: scaleY(1.1) rotate(2deg);
+    }
+}
+
+/* Sunshine effect for happy mood */
+.sunshine-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.sunshine {
+    position: absolute;
+    width: 3px;
+    height: 40px;
+    background: linear-gradient(to bottom, #FFD700, transparent);
+    animation: sunshine 2s ease-in-out infinite;
+}
+
+@keyframes sunshine {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scaleY(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleY(1.2);
+    }
+}
+
+/* Theme-specific styles */
+body.happy {
+    background: linear-gradient(135deg, #FFE066, #FFB347, #FF6B6B);
+}
+
+body.happy .mood-box {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+}
+
+body.happy .title {
+    color: #FF6B35;
+}
+
+body.happy .sunshine-container {
+    opacity: 1;
+}
+
+body.sad {
+    background: linear-gradient(135deg, #4A90E2, #7B68EE, #87CEEB);
+}
+
+body.sad .mood-box {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 40px rgba(74, 144, 226, 0.3);
+}
+
+body.sad .title {
+    color: #2E5BBA;
+}
+
+body.sad .rain-container {
+    opacity: 1;
+}
+
+body.angry {
+    background: linear-gradient(135deg, #FF4500, #DC143C, #B22222);
+}
+
+body.angry .mood-box {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 40px rgba(255, 69, 0, 0.3);
+}
+
+body.angry .title {
+    color: #DC143C;
+}
+
+body.angry .flame-container {
+    opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .mood-box {
+        padding: 2rem;
+        margin: 1rem;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .emoji-container {
+        gap: 1.5rem;
+    }
+    
+    .emoji-btn {
+        font-size: 3rem;
+        padding: 0.8rem;
+    }
+}
